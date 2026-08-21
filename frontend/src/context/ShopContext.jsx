@@ -67,7 +67,7 @@ const ShopContextProvider = (props) => {
   }, [category, subCategory, backendUrl]);
 
   // ---------------- CART LOGIC ----------------
-  const addToCart = async (itemId, size) => {
+  const addToCart = async (itemId, size, color = "") => {
 
     const product = products.find(p => p._id === itemId);
 
@@ -88,23 +88,26 @@ const ShopContextProvider = (props) => {
         if (typeof existing === "number") {
           cartData[itemId][finalSize] = {
             quantity: existing + 1,
-            instruction: ""
+            instruction: color || ""
           };
         } else {
           cartData[itemId][finalSize].quantity += 1;
+          if (color) {
+            cartData[itemId][finalSize].instruction = color;
+          }
         }
 
       } else {
         cartData[itemId][finalSize] = {
           quantity: 1,
-          instruction: ""
+          instruction: color || ""
         };
       }
     } else {
       cartData[itemId] = {
         [finalSize]: {
           quantity: 1,
-          instruction: ""
+          instruction: color || ""
         }
       };
     }

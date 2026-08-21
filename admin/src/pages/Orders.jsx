@@ -77,10 +77,10 @@ const Orders = ({ token }) => {
                       <span className='font-medium'>({item.size})</span>
                     </p>
 
-                    {/* ✅ NEW: SHOW COLOR */}
-                    {item.instruction && (
-                      <p className='text-xs text-blue-600'>
-                        🎨 Color: {item.instruction}
+                    {/* ✅ SHOW ORDERED COLOR BADGE */}
+                    {(item.instruction || item.colour || item.color) && (
+                      <p className='text-xs font-semibold text-pink-700 bg-pink-50 border border-pink-200 px-2 py-0.5 rounded inline-block mt-1'>
+                        🎨 Color: {item.instruction || item.colour || item.color}
                       </p>
                     )}
 

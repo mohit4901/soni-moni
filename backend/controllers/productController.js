@@ -197,7 +197,7 @@ const listProducts = async (req, res) => {
     if (category) filter.category = category.toLowerCase().trim();
     if (subCategory) filter.subCategory = subCategory;
 
-    const products = await productModel.find(filter);
+    const products = await productModel.find(filter).sort({ date: -1 });
     res.json({ success: true, products });
 
   } catch (error) {

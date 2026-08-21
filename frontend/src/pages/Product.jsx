@@ -46,7 +46,7 @@ const Product = () => {
       navigate('/login');
       return;
     }
-    addToCart(productData._id, size);
+    addToCart(productData._id, size, selectedColour);
   };
 
   return productData ? (

@@ -87,6 +87,11 @@ const Orders = () => {
                     <p className='mt-1 text-gray-400'>
                       Size: {item.size || 'Free'}
                     </p>
+                    {(item.instruction || item.colour || item.color) && (
+                      <p className='mt-1 text-xs text-[#9f3b00] font-medium'>
+                        Color: {item.instruction || item.colour || item.color}
+                      </p>
+                    )}
                     <p className='mt-1 text-gray-400'>
                       {new Date(item.date).toDateString()}
                     </p>
