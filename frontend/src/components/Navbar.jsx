@@ -183,19 +183,26 @@ const Navbar = () => {
 
       {/* 👑 SONI MONI FAMILY MEMBER PROFILE MODAL */}
       {showProfileModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden">
-
-            {/* Close Button */}
-            <button
-              onClick={() => setShowProfileModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-black font-bold text-xl"
-            >
-              ✕
-            </button>
-
+        <div
+          onClick={() => setShowProfileModal(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden cursor-default"
+          >
             {/* Background Decorative Gradient Header */}
             <div className="bg-gradient-to-r from-[#9f3b00] via-[#c25100] to-[#7a2d00] -mx-6 -mt-6 p-6 text-white text-center relative mb-6">
+              {/* Prominent Close (✕) Button */}
+              <button
+                type="button"
+                onClick={() => setShowProfileModal(false)}
+                className="absolute top-3 right-3 text-white/90 hover:text-white bg-black/30 hover:bg-black/60 w-8 h-8 rounded-full flex items-center justify-center text-base font-bold transition shadow-md z-30 cursor-pointer"
+                title="Close"
+              >
+                ✕
+              </button>
+
               <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-3xl mx-auto mb-2 border border-white/30 shadow-inner">
                 👑
               </div>
@@ -248,13 +255,13 @@ const Navbar = () => {
                     setShowProfileModal(false);
                     navigate('/orders');
                   }}
-                  className="flex-1 py-2.5 bg-[#9f3b00] text-white font-medium text-xs rounded-xl hover:bg-[#853100] transition shadow"
+                  className="flex-1 py-2.5 bg-[#9f3b00] text-white font-medium text-xs rounded-xl hover:bg-[#853100] transition shadow cursor-pointer"
                 >
                   View Your Orders
                 </button>
                 <button
                   onClick={logout}
-                  className="py-2.5 px-4 bg-red-50 text-red-600 border border-red-200 font-medium text-xs rounded-xl hover:bg-red-600 hover:text-white transition"
+                  className="py-2.5 px-4 bg-red-50 text-red-600 border border-red-200 font-medium text-xs rounded-xl hover:bg-red-600 hover:text-white transition cursor-pointer"
                 >
                   Logout
                 </button>
