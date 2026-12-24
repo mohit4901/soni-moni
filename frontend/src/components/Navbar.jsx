@@ -98,42 +98,39 @@ const Navbar = () => {
               alt="Profile"
             />
             {token && (
-              <div className="hidden group-hover:block absolute right-0 pt-2 w-64 shadow-xl z-50">
-                <div className="flex flex-col bg-white border rounded-xl overflow-hidden shadow-2xl">
-                  {/* Family Member Header */}
-                  <div className="bg-gradient-to-r from-amber-700 via-orange-600 to-amber-800 p-3 text-white">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-200">
-                      <span>👑</span> Soni Moni Family Member
-                    </div>
-                    <p className="font-bold text-sm mt-1 truncate">
-                      {userData?.name || 'Valued Member'}
+              <div className="hidden group-hover:block absolute right-0 pt-2 w-60 z-50">
+                <div className="flex flex-col bg-white border border-[#efe0d9] rounded-2xl overflow-hidden shadow-xl">
+                  <div className="bg-[#6b1025] px-4 py-3 text-white">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f9c2d1]">
+                      My Account
                     </p>
-                    <p className="text-[11px] text-amber-100/90 truncate">
+                    <p className="font-semibold text-sm mt-0.5 truncate capitalize">
+                      {userData?.name || 'Member'}
+                    </p>
+                    <p className="text-[11px] text-[#f9c2d1]/80 truncate">
                       {userData?.email || ''}
                     </p>
                   </div>
 
-                  <div className="flex flex-col p-2 text-sm text-gray-700">
+                  <div className="flex flex-col p-1.5 text-sm text-gray-700">
                     <button
                       onClick={() => setShowProfileModal(true)}
-                      className="flex items-center gap-2 px-3 py-2 text-left rounded-lg hover:bg-amber-50 hover:text-[#9f3b00] font-medium transition"
+                      className="px-3 py-2 text-left rounded-lg hover:bg-[#fff4ee] hover:text-[#6b1025] font-medium transition"
                     >
-                      <span>👤</span> My Profile & Membership
+                      Profile & Account
                     </button>
                     <button
                       onClick={() => navigate('/orders')}
-                      className="flex items-center gap-2 px-3 py-2 text-left rounded-lg hover:bg-amber-50 hover:text-[#9f3b00] font-medium transition"
+                      className="px-3 py-2 text-left rounded-lg hover:bg-[#fff4ee] hover:text-[#6b1025] font-medium transition"
                     >
-                      <span>📦</span> Your Orders
+                      Your Orders
                     </button>
-
-                    <div className="border-t my-1"></div>
-
+                    <div className="border-t border-gray-100 my-1" />
                     <button
                       onClick={logout}
-                      className="flex items-center gap-2 px-3 py-2 text-left rounded-lg hover:bg-red-50 hover:text-red-600 font-medium transition"
+                      className="px-3 py-2 text-left rounded-lg hover:bg-red-50 hover:text-red-600 font-medium transition"
                     >
-                      <span>🚪</span> Logout
+                      Logout
                     </button>
                   </div>
                 </div>
@@ -234,93 +231,76 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* 👑 SONI MONI FAMILY MEMBER PROFILE MODAL */}
+      {/* ───── PROFILE MODAL ───── */}
       {showProfileModal && (
         <div
           onClick={() => setShowProfileModal(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer"
+          className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[110] flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden cursor-default"
+            className="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-[#efe0d9]"
           >
-            {/* Background Decorative Gradient Header */}
-            <div className="bg-gradient-to-r from-[#9f3b00] via-[#c25100] to-[#7a2d00] -mx-6 -mt-6 p-6 text-white text-center relative mb-6">
-              {/* Prominent Close (✕) Button */}
+            {/* Header */}
+            <div className="bg-[#6b1025] px-6 pt-7 pb-6 text-center relative">
               <button
                 type="button"
                 onClick={() => setShowProfileModal(false)}
-                className="absolute top-3 right-3 text-white/90 hover:text-white bg-black/30 hover:bg-black/60 w-8 h-8 rounded-full flex items-center justify-center text-base font-bold transition shadow-md z-30 cursor-pointer"
-                title="Close"
+                className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-sm transition"
+                aria-label="Close"
               >
                 ✕
               </button>
 
-              <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-3xl mx-auto mb-2 border border-white/30 shadow-inner">
-                👑
+              <div className="w-16 h-16 mx-auto rounded-full bg-[#fdfaf8] text-[#6b1025] ring-2 ring-[#f9c2d1]/60 flex items-center justify-center prata-regular text-2xl shadow-md">
+                {userData?.name ? userData.name.charAt(0).toUpperCase() : 'S'}
               </div>
-              <h3 className="text-xl font-extrabold tracking-wide">
-                SONI MONI FAMILY
+
+              <h3 className="mt-3 prata-regular text-xl text-white capitalize truncate">
+                {userData?.name || 'Member'}
               </h3>
-              <p className="text-xs text-amber-200 tracking-wider font-semibold uppercase mt-0.5">
-                Privilege Member
+              <p className="text-xs text-[#f9c2d1]/90 mt-0.5 truncate">
+                {userData?.email || ''}
               </p>
             </div>
 
-            {/* Membership Details Card */}
-            <div className="space-y-4 text-gray-800">
-              <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 flex items-center gap-3">
-                <div className="w-12 h-12 bg-[#9f3b00] text-white rounded-full flex items-center justify-center font-bold text-xl shadow">
-                  {userData?.name ? userData.name.charAt(0).toUpperCase() : 'S'}
+            {/* Body */}
+            <div className="p-6 bg-[#fdfaf8]">
+              <div className="divide-y divide-[#efe0d9] text-sm">
+                <div className="flex items-center justify-between py-2.5">
+                  <span className="text-gray-500">Account</span>
+                  <span className="text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">
+                    Active
+                  </span>
                 </div>
-                <div>
-                  <h4 className="font-bold text-base text-gray-900">
-                    {userData?.name || 'Soni Moni Member'}
-                  </h4>
-                  <p className="text-xs text-gray-500">
-                    {userData?.email || 'Logged in Member'}
-                  </p>
+                <div className="flex items-center justify-between py-2.5">
+                  <span className="text-gray-500">Shipping</span>
+                  <span className="font-medium text-gray-900">Free Worldwide</span>
+                </div>
+                <div className="flex items-center justify-between py-2.5">
+                  <span className="text-gray-500">Showroom</span>
+                  <span className="font-medium text-gray-900">Bawana, Delhi</span>
                 </div>
               </div>
 
-              <div className="border rounded-xl p-4 bg-gray-50 text-xs space-y-2">
-                <div className="flex justify-between items-center border-b pb-2">
-                  <span className="text-gray-500 font-medium">Membership Status</span>
-                  <span className="bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded-full text-[11px]">
-                    Active Premium Member
-                  </span>
-                </div>
-                <div className="flex justify-between items-center border-b pb-2">
-                  <span className="text-gray-500 font-medium">Family Perks</span>
-                  <span className="font-semibold text-gray-700">
-                    Exclusive Collection Access & Support
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-500 font-medium">Store Location</span>
-                  <span className="font-semibold text-gray-700">Bawana, Delhi</span>
-                </div>
-              </div>
-
-              <div className="flex gap-3 pt-2">
+              <div className="flex gap-2.5 mt-6">
                 <button
                   onClick={() => {
-                    setShowProfileModal(false);
-                    navigate('/orders');
+                    setShowProfileModal(false)
+                    navigate('/orders')
                   }}
-                  className="flex-1 py-2.5 bg-[#9f3b00] text-white font-medium text-xs rounded-xl hover:bg-[#853100] transition shadow cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#6b1025] hover:bg-[#4e0b1b] text-white text-xs font-semibold tracking-wider uppercase transition"
                 >
-                  View Your Orders
+                  View Orders
                 </button>
                 <button
                   onClick={logout}
-                  className="py-2.5 px-4 bg-red-50 text-red-600 border border-red-200 font-medium text-xs rounded-xl hover:bg-red-600 hover:text-white transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:border-red-500 hover:text-red-600 text-xs font-semibold tracking-wider uppercase transition bg-white"
                 >
                   Logout
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       )}
