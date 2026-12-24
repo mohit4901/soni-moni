@@ -108,35 +108,36 @@ const About = () => {
 
       {/* ───── WHY CHOOSE US ───── */}
       <div className="max-w-[1200px] mx-auto mb-16 sm:mb-20">
-        <div className="text-xl sm:text-2xl text-center mb-8">
+        <div className="text-xl sm:text-2xl text-center mb-8 sm:mb-10">
           <Title text1="WHY" text2="CHOOSE US" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="border-y border-[#e6d2c9] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e6d2c9]">
           {[
             {
-              icon: '✨',
-              title: 'Premium Quality',
-              desc: 'Handpicked silk, organza, georgette, cotton & linen suits with detailed embroidery and lasting comfort.',
+              num: '01',
+              title: 'Pure Fabrics & Finishing',
+              desc: 'Silk, organza, georgette, cotton and linen suits checked by hand for embroidery, weave and comfort.',
             },
             {
-              icon: '🏛️',
-              title: 'Offline Showroom Trust',
-              desc: 'Over a decade of retail experience in Bawana, Delhi with thousands of happy repeat customers.',
+              num: '02',
+              title: 'Showroom Since 2013',
+              desc: 'A family-run store in Bawana, Delhi trusted by generations of repeat customers for honest pricing.',
             },
             {
-              icon: '🌍',
-              title: 'Free Worldwide Shipping',
-              desc: 'Enjoy ₹0 delivery charges on every order plus instant personal support on WhatsApp.',
+              num: '03',
+              title: 'Free Worldwide Delivery',
+              desc: 'Zero shipping charges on every order, packed safely and supported directly by our team on WhatsApp.',
             },
           ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-[#f2d6c9] bg-[#fdfaf8] p-7 hover:shadow-lg transition-all duration-300"
-            >
-              <span className="text-2xl">{item.icon}</span>
-              <h3 className="mt-3 text-base font-bold text-[#6b1025]">{item.title}</h3>
-              <p className="mt-2 text-sm text-gray-600 leading-6">{item.desc}</p>
+            <div key={item.num} className="py-8 px-5 sm:px-8 text-center md:text-left">
+              <p className="prata-regular text-3xl text-[#b64400]/70 mb-3">{item.num}</p>
+              <h3 className="text-base font-semibold tracking-wide text-gray-900">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm text-gray-600 leading-6">
+                {item.desc}
+              </p>
             </div>
           ))}
         </div>
