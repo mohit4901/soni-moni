@@ -36,7 +36,10 @@ const Hero = () => {
   }, [])
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="w-full overflow-hidden">
+
+      {/* Slider Wrapper */}
+      <div className="relative w-full overflow-hidden">
 
       {/* Slider Container */}
       <div
@@ -45,10 +48,10 @@ const Hero = () => {
           overflow-hidden
           h-[56vw]
           min-h-[260px]
-          sm:h-[68vh]
-          lg:h-[calc(100vh-145px)]
-          lg:min-h-[500px]
-          lg:max-h-[820px]
+          sm:h-[64vh]
+          lg:h-[calc(100vh-260px)]
+          lg:min-h-[460px]
+          lg:max-h-[760px]
         "
       >
         {/* Slides */}
@@ -110,6 +113,26 @@ const Hero = () => {
             }`}
           />
         ))}
+      </div>
+
+      </div>
+
+      {/* Trust / How-it-works Strip */}
+      <div className="w-full bg-[#6b1025] text-[#f9c2d1] py-3 px-4">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-8 md:gap-14 text-[12px] sm:text-[13px] font-medium tracking-wide text-center">
+          <p className="flex items-center gap-1.5">
+            <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#f9c2d1] text-[10px]">1</span>
+            Handpicked Royal Ethnic Suits
+          </p>
+          <p className="flex items-center gap-1.5">
+            <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#f9c2d1] text-[10px]">2</span>
+            Free Worldwide Shipping (₹0 Delivery)
+          </p>
+          <p className="flex items-center gap-1.5">
+            <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#f9c2d1] text-[10px]">3</span>
+            Easy Online Checkout & WhatsApp Support
+          </p>
+        </div>
       </div>
 
     </section>

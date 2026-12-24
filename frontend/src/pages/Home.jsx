@@ -15,11 +15,11 @@ const Home = () => {
   return (
     <div className="w-full overflow-hidden">
 
+      {/* Shop by Category / Fabric Quick Strip */}
+      <Categories />
+
       {/* Hero Section */}
       <Hero />
-
-      {/* Categories */}
-      <Categories />
 
       {/* Products */}
       <LatestCollection />
