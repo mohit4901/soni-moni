@@ -28,6 +28,9 @@ import hero_dot from './hero_dot.png'
 import hero_bg from './hero_bg.avif'
 import hero_suit from './hero_suit.avif'
 import hero_offer from './hero_offer.avif'
+import hero_banner_1 from './hero_banner_1.jpg'
+import hero_banner_2 from './hero_banner_2.jpg'
+import hero_banner_3 from './hero_banner_3.jpg'
 
 import map_placeholder from './map_placeholder.jpg'
 import contact_icon_phone from './contact_icon_phone.png'
@@ -117,6 +120,9 @@ export const assets = {
   menu_icon,
 
   hero_bg,
+  hero_banner_1,
+  hero_banner_2,
+  hero_banner_3,
   about_img,
   contact_img,
   razorpay_logo,

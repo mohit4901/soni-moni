@@ -1,21 +1,22 @@
 import React, { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { assets } from "../assets/assets"
 
 const slides = [
   {
-    img: assets.hero_bg,
+    img: assets.hero_banner_1,
     title: "New Arrival",
     subtitle: "Fresh Drops. Timeless Style",
     btn: "SHOP NOW",
   },
   {
-    img: assets.hero_offer,
+    img: assets.hero_banner_2,
     title: "UP TO 30% OFF",
     subtitle: "On Selected Styles",
     btn: "SHOP SALE",
   },
   {
-    img: assets.hero_suit,
+    img: assets.hero_banner_3,
     title: "SUITS UNDER ₹1500",
     subtitle: "Style That Fits Your Budget",
     btn: "EXPLORE SUITS",
@@ -24,11 +25,12 @@ const slides = [
 
 const Hero = () => {
   const [current, setCurrent] = useState(0)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length)
-    }, 4000)
+    }, 4500)
 
     return () => clearInterval(timer)
   }, [])
@@ -42,8 +44,11 @@ const Hero = () => {
           w-full
           overflow-hidden
           h-[56vw]
-          sm:h-[70vh]
-          lg:h-screen
+          min-h-[260px]
+          sm:h-[68vh]
+          lg:h-[calc(100vh-145px)]
+          lg:min-h-[500px]
+          lg:max-h-[820px]
         "
       >
         {/* Slides */}
@@ -60,17 +65,17 @@ const Hero = () => {
               <img
                 src={slide.img}
                 alt={slide.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[70%_20%]"
               />
 
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-black/30" />
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
 
               {/* Content */}
               <div className="absolute inset-0 flex items-center">
-                <div className="max-w-[1400px] mx-auto px-6 sm:px-10 w-full">
+                <div className="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 w-full">
                   <div className="max-w-xl">
-                    <h1 className="prata-regular text-3xl sm:text-5xl lg:text-[56px] text-white leading-tight">
+                    <h1 className="prata-regular text-3xl sm:text-5xl lg:text-[60px] text-white leading-tight drop-shadow-sm">
                       {slide.title}
                     </h1>
 
@@ -78,7 +83,10 @@ const Hero = () => {
                       {slide.subtitle}
                     </p>
 
-                    <button className="mt-6 sm:mt-8 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-white text-black text-xs sm:text-sm tracking-wide hover:bg-gray-100 transition">
+                    <button
+                      onClick={() => navigate("/collection")}
+                      className="mt-6 sm:mt-8 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-white text-black text-xs sm:text-sm font-medium tracking-wider hover:bg-[#b64400] hover:text-white transition duration-300 shadow-lg"
+                    >
                       {slide.btn}
                     </button>
                   </div>
@@ -91,13 +99,14 @@ const Hero = () => {
       </div>
 
       {/* Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2.5 z-20">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2 h-2 rounded-full ${
-              current === i ? "bg-white" : "bg-white/50"
+            aria-label={`Go to slide ${i + 1}`}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              current === i ? "w-7 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
             }`}
           />
         ))}

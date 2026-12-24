@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
 import RelatedProducts from '../components/RelatedProducts';
+import { WHATSAPP_NUMBER, WhatsAppIcon } from '../components/WhatsAppFloat';
 
 const Product = () => {
 
@@ -47,6 +48,21 @@ const Product = () => {
       return;
     }
     addToCart(productData._id, size, selectedColour);
+  };
+
+  // ✅ WHATSAPP QUERY HANDLER
+  const handleWhatsAppQuery = () => {
+    const details = [
+      `Hello Moni Soni Royal Collection! I have a query about this suit:`,
+      `*${productData.name}*`,
+      `Price: ${currency}${productData.price}`,
+      size ? `Size: ${size}` : null,
+      selectedColour ? `Colour: ${selectedColour}` : null,
+      `Link: ${window.location.href}`,
+    ].filter(Boolean).join('\n');
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return productData ? (
@@ -165,12 +181,23 @@ const Product = () => {
             </div>
           )}
 
-          <button
-            onClick={handleAddToCart}
-            className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'
-          >
-            ADD TO CART
-          </button>
+          <div className='flex flex-wrap items-center gap-3'>
+            <button
+              onClick={handleAddToCart}
+              className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'
+            >
+              ADD TO CART
+            </button>
+
+            <button
+              type='button'
+              onClick={handleWhatsAppQuery}
+              className='flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 py-3 text-sm font-medium transition shadow-sm'
+            >
+              <WhatsAppIcon className='w-5 h-5' />
+              QUERY ON WHATSAPP
+            </button>
+          </div>
 
           <hr className='mt-8 sm:w-4/5' />
 
