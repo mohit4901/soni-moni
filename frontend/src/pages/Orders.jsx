@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useState } from 'react'
 import { ShopContext } from '../context/ShopContext'
 import Title from '../components/Title'
 import axios from 'axios'
+import { WHATSAPP_NUMBER, WhatsAppIcon } from '../components/WhatsAppFloat'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 const ORDER_STEPS = [
   'Order Placed',
@@ -54,6 +56,26 @@ const Orders = () => {
   const getStepIndex = (status) =>
     ORDER_STEPS.indexOf(status)
 
+  const handleOrderWhatsApp = (item) => {
+    const details = [
+      'Hello Moni Soni Royal Collection! I have a query regarding my order:',
+      `Order ID: ${item.orderId}`,
+      `Suit: ${item.name || 'Order Item'}`,
+      `Qty: ${item.quantity} | Size: ${item.size || 'Free'}`,
+      (item.instruction || item.colour || item.color)
+        ? `Color: ${item.instruction || item.colour || item.color}`
+        : null,
+      `Current Status: ${item.status}`,
+      `Date: ${new Date(item.date).toDateString()}`,
+    ].filter(Boolean).join('\n')
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
+  }
+
   return (
     <div className='border-t pt-16'>
 
@@ -80,8 +102,9 @@ const Orders = () => {
               <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
                 <div className='flex gap-6 text-sm'>
                   <img
-                    className='w-16 sm:w-20'
-                    src={item.image?.[0] || ""}
+                    className='w-16 sm:w-20 h-20 sm:h-24 object-cover object-top rounded-lg bg-gray-100 flex-shrink-0'
+                    src={optimizeCloudinaryUrl(item.image?.[0] || "", 180)}
+                    loading='lazy'
                     alt={item.name}
                   />
                   <div>
@@ -106,29 +129,41 @@ const Orders = () => {
                   </div>
                 </div>
 
-                {/* STATUS + BUTTON */}
-                <div className='flex items-center justify-between md:w-1/2'>
+                {/* STATUS + BUTTONS */}
+                <div className='flex flex-wrap items-center justify-between gap-3 md:w-1/2'>
                   <div className='flex items-center gap-2'>
                     <span className='w-2 h-2 rounded-full bg-green-500'></span>
                     <p className='text-sm font-medium'>{item.status}</p>
                   </div>
 
-                  <button
-                    onClick={() =>
-                      setOpenTracker(
-                        openTracker === index ? null : index
-                      )
-                    }
-                    className='border px-4 py-2 text-sm rounded-md hover:bg-gray-100 transition'
-                  >
-                    Track Order
-                  </button>
+                  <div className='flex items-center gap-2'>
+                    <button
+                      type='button'
+                      onClick={() => handleOrderWhatsApp(item)}
+                      className='inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition'
+                    >
+                      <WhatsAppIcon className='w-4 h-4' />
+                      WhatsApp Query
+                    </button>
+
+                    <button
+                      type='button'
+                      onClick={() =>
+                        setOpenTracker(
+                          openTracker === index ? null : index
+                        )
+                      }
+                      className='border border-gray-300 px-3.5 py-2 text-xs sm:text-sm rounded-md hover:bg-gray-100 transition'
+                    >
+                      Track Order
+                    </button>
+                  </div>
                 </div>
               </div>
 
               {/* 🔽 TRACKING PANEL */}
               {openTracker === index && (
-                <div className='mt-4 bg-gray-50 rounded-lg p-4'>
+                <div className='mt-2 bg-[#fdfaf8] border border-[#efe0d9] rounded-xl p-4 space-y-4'>
                   <div className='flex flex-col sm:flex-row sm:justify-between gap-4'>
                     {ORDER_STEPS.map((step, i) => (
                       <div
@@ -139,7 +174,7 @@ const Orders = () => {
                           className={`
                             w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold
                             ${i <= currentStep
-                              ? 'bg-[#9f3b00] text-white'
+                              ? 'bg-[#6b1025] text-white'
                               : 'bg-gray-300 text-gray-600'
                             }
                           `}
@@ -150,7 +185,7 @@ const Orders = () => {
                           className={`
                             text-xs sm:text-sm text-center
                             ${i <= currentStep
-                              ? 'text-[#9f3b00] font-medium'
+                              ? 'text-[#6b1025] font-medium'
                               : 'text-gray-400'
                             }
                           `}
@@ -159,6 +194,20 @@ const Orders = () => {
                         </p>
                       </div>
                     ))}
+                  </div>
+
+                  <div className='pt-3 border-t border-[#efe0d9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-600'>
+                    <p>
+                      Need courier tracking link or delivery update? Ask our team directly on WhatsApp.
+                    </p>
+                    <button
+                      type='button'
+                      onClick={() => handleOrderWhatsApp(item)}
+                      className='flex-shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-2 rounded-full font-semibold transition'
+                    >
+                      <WhatsAppIcon className='w-3.5 h-3.5' />
+                      Ask Delivery Status
+                    </button>
                   </div>
                 </div>
               )}
