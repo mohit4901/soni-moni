@@ -4,6 +4,8 @@ import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
 import RelatedProducts from '../components/RelatedProducts';
 import { WHATSAPP_NUMBER, WhatsAppIcon } from '../components/WhatsAppFloat';
+import { optimizeCloudinaryUrl } from '../utils/cloudinary';
+import { updatePageSEO } from '../utils/seo';
 
 const Product = () => {
 
@@ -32,6 +34,52 @@ const Product = () => {
   useEffect(() => {
     fetchProductData();
   }, [productId, products]);
+
+  // Dynamic SEO + Product JSON-LD Schema for Google Rich Results
+  useEffect(() => {
+    if (!productData) return;
+    const rawImg = Array.isArray(productData.image) ? productData.image[0] : productData.image;
+    const seoImg = optimizeCloudinaryUrl(rawImg, 1000);
+    const desc =
+      productData.description ||
+      `Buy ${productData.name} at Moni Soni Royal Collection. ${productData.subCategory || 'Ethnic'} suit with free worldwide shipping (₹0 delivery).`;
+
+    updatePageSEO({
+      title: `${productData.name} — ₹${productData.price}`,
+      description: desc,
+      path: `/product/${productData._id}`,
+      image: seoImg,
+      type: 'product',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: productData.name,
+        image: Array.isArray(productData.image)
+          ? productData.image.map((u) => optimizeCloudinaryUrl(u, 1000))
+          : [seoImg],
+        description: desc,
+        brand: {
+          '@type': 'Brand',
+          name: 'Moni Soni Royal Collection',
+        },
+        offers: {
+          '@type': 'Offer',
+          url: `https://monisoniroyalcollection.in/product/${productData._id}`,
+          priceCurrency: 'INR',
+          price: productData.price,
+          availability: 'https://schema.org/InStock',
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingRate: {
+              '@type': 'MonetaryAmount',
+              value: '0',
+              currency: 'INR',
+            },
+          },
+        },
+      },
+    });
+  }, [productData]);
 
   const availableColours = productData
     ? Array.isArray(productData.colours) && productData.colours.length > 0
@@ -78,14 +126,21 @@ const Product = () => {
               <img
                 key={index}
                 onClick={() => setImage(item)}
-                src={item}
+                src={optimizeCloudinaryUrl(item, 220)}
+                loading='lazy'
+                decoding='async'
                 className='w-[24%] sm:w-full sm:mb-3 flex-shrink-0 cursor-pointer'
-                alt=""
+                alt={`${productData.name} view ${index + 1}`}
               />
             ))}
           </div>
           <div className='w-full sm:w-[80%]'>
-            <img className='w-full h-auto' src={image} alt="" />
+            <img
+              className='w-full h-auto'
+              src={optimizeCloudinaryUrl(image, 950)}
+              decoding='async'
+              alt={productData.name}
+            />
           </div>
         </div>
 

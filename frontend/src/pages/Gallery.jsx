@@ -1,12 +1,21 @@
-import React, { useContext, useMemo, useState } from 'react'
+import React, { useContext, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Title from '../components/Title'
 import { ShopContext } from '../context/ShopContext'
 import { optimizeCloudinaryUrl } from '../utils/cloudinary'
+import { updatePageSEO } from '../utils/seo'
 
 const Gallery = () => {
   const { products = [], loading } = useContext(ShopContext)
   const [selectedImage, setSelectedImage] = useState(null)
+
+  useEffect(() => {
+    updatePageSEO({
+      title: 'Suit Gallery',
+      description: 'Browse our complete lookbook gallery of silk, organza, georgette, cotton & bridal suits from Moni Soni Royal Collection.',
+      path: '/gallery',
+    })
+  }, [])
 
   const cloudinaryImages = useMemo(() => {
     return products.flatMap((product) =>

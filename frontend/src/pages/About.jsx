@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Title from '../components/Title'
 import { assets } from '../assets/assets'
 import { WHATSAPP_NUMBER, WhatsAppIcon } from '../components/WhatsAppFloat'
+import { updatePageSEO } from '../utils/seo'
 
 const faqs = [
   {
@@ -40,6 +41,14 @@ const faqs = [
 
 const About = () => {
   const [openFaq, setOpenFaq] = useState(0)
+
+  useEffect(() => {
+    updatePageSEO({
+      title: 'About Us & FAQs',
+      description: 'Learn about Moni Soni Royal Collection — trusted ethnic wear showroom in Bawana, Delhi since 2013 with free worldwide shipping.',
+      path: '/about',
+    })
+  }, [])
 
   const handleWhatsApp = () => {
     const msg = encodeURIComponent('Hello Moni Soni Royal Collection! I have a question.')

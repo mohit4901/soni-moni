@@ -1,12 +1,20 @@
 import { v2 as cloudinary } from "cloudinary";
 import productModel from "../models/productModel.js";
 
-// Lightweight in-memory cache for product listings (reduces MongoDB load on Render free tier)
+// Lightweight in-memory cache for product listings (5 min TTL for Render free tier scale)
 const productCache = new Map();
-const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 const clearProductCache = () => {
   productCache.clear();
+};
+
+const CLOUDINARY_UPLOAD_OPTIONS = {
+  resource_type: "image",
+  transformation: [
+    { width: 1200, height: 1600, crop: "limit" },
+    { quality: "auto:good", fetch_format: "auto" }
+  ]
 };
 
 // ADD PRODUCT
@@ -39,11 +47,11 @@ const addProduct = async (req, res) => {
       });
     }
 
-    // ✅ CLOUDINARY UPLOAD
+    // ✅ CLOUDINARY UPLOAD (auto-compressed & capped at 1200x1600 to save storage & bandwidth)
     const uploadPromises = files.map((file) =>
       cloudinary.uploader.upload(
         `data:${file.mimetype};base64,${file.buffer.toString("base64")}`,
-        { resource_type: "image" }
+        CLOUDINARY_UPLOAD_OPTIONS
       )
     );
 
@@ -144,7 +152,7 @@ const updateProduct = async (req, res) => {
       const uploadPromises = files.map((file) =>
         cloudinary.uploader.upload(
           `data:${file.mimetype};base64,${file.buffer.toString("base64")}`,
-          { resource_type: "image" }
+          CLOUDINARY_UPLOAD_OPTIONS
         )
       );
       const results = await Promise.all(uploadPromises);
@@ -211,7 +219,7 @@ const listProducts = async (req, res) => {
     const cached = productCache.get(cacheKey);
     const now = Date.now();
 
-    res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
+    res.set("Cache-Control", "public, max-age=120, s-maxage=300, stale-while-revalidate=600");
 
     if (cached && now - cached.timestamp < CACHE_TTL_MS) {
       return res.json({ success: true, products: cached.products });

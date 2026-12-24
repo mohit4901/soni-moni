@@ -9,6 +9,7 @@ import userRouter from './routes/userRoute.js'
 import productRouter from './routes/productRoute.js'
 import cartRouter from './routes/cartRoute.js'
 import orderRouter from './routes/orderRoute.js'
+import productModel from './models/productModel.js'
 
 // ---------------- APP CONFIG ----------------
 const app = express()
@@ -45,10 +46,66 @@ app.use(
   })
 )
 
+// ✅ LIGHTWEIGHT IN-MEMORY RATE LIMITER (protects Render free tier from bot/spam floods)
+const rateBuckets = new Map()
+const RATE_WINDOW_MS = 60 * 1000
+const RATE_LIMIT_MAX = 120
+app.use((req, res, next) => {
+  if (req.path === '/health') return next()
+  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || 'unknown'
+  const now = Date.now()
+  const bucket = rateBuckets.get(ip)
+  if (!bucket || now - bucket.start > RATE_WINDOW_MS) {
+    rateBuckets.set(ip, { start: now, count: 1 })
+    return next()
+  }
+  bucket.count += 1
+  if (bucket.count > RATE_LIMIT_MAX) {
+    return res.status(429).json({ success: false, message: 'Too many requests, please slow down.' })
+  }
+  next()
+})
+setInterval(() => {
+  const now = Date.now()
+  for (const [ip, b] of rateBuckets.entries()) {
+    if (now - b.start > RATE_WINDOW_MS) rateBuckets.delete(ip)
+  }
+}, 5 * 60 * 1000).unref()
+
 // ✅ HEALTH ROUTE (Render warmup)
 app.get("/health", (req, res) => {
   res.status(200).send("OK");
 });
+
+// ✅ DYNAMIC SITEMAP (auto-indexes all products on Google)
+let sitemapCache = { xml: '', timestamp: 0 }
+app.get('/sitemap.xml', async (req, res) => {
+  try {
+    const now = Date.now()
+    res.set('Content-Type', 'application/xml')
+    res.set('Cache-Control', 'public, max-age=3600, s-maxage=86400')
+    if (sitemapCache.xml && now - sitemapCache.timestamp < 60 * 60 * 1000) {
+      return res.send(sitemapCache.xml)
+    }
+    const base = 'https://monisoniroyalcollection.in'
+    const staticRoutes = ['', '/collection', '/gallery', '/about', '/contact']
+    const items = await productModel.find({}, '_id date').sort({ date: -1 }).lean()
+    const urls = [
+      ...staticRoutes.map(
+        (r) => `  <url><loc>${base}${r || '/'}</loc><changefreq>daily</changefreq><priority>${r === '' ? '1.0' : '0.8'}</priority></url>`
+      ),
+      ...items.map(
+        (p) => `  <url><loc>${base}/product/${p._id}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`
+      ),
+    ]
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`
+    sitemapCache = { xml, timestamp: now }
+    res.send(xml)
+  } catch (error) {
+    console.error('SITEMAP ERROR:', error)
+    res.status(500).send('')
+  }
+})
 
 // ✅ PREFLIGHT (MUST)
 app.options('*', cors())
