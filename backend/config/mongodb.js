@@ -7,7 +7,10 @@ const connectDB = async () => {
         });
 
         await mongoose.connect(process.env.MONGODB_URI, {
-            dbName: "e-commerce"
+            dbName: "e-commerce",
+            maxPoolSize: 10,
+            minPoolSize: 1,
+            serverSelectionTimeoutMS: 5000
         });
 
     } catch (error) {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { assets } from '../assets/assets'
 import { ShopContext } from '../context/ShopContext'
 import Title from './Title'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 const fallbackImages = [
   { url: assets.gallery_1, name: 'Royal Collection', productId: null },
@@ -21,7 +22,7 @@ const Gallery = () => {
     const cloudinaryItems = products
       .filter((p) => Array.isArray(p.image) && p.image.length > 0)
       .map((p) => ({
-        url: p.image[0],
+        url: optimizeCloudinaryUrl(p.image[0], 600),
         name: p.name,
         productId: p._id,
       }))
@@ -62,6 +63,7 @@ const Gallery = () => {
                 src={item.url}
                 alt={item.name}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">

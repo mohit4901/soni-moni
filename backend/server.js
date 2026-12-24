@@ -19,7 +19,8 @@ connectDB()
 connectCloudinary()
 
 // ---------------- MIDDLEWARES ----------------
-app.use(express.json())
+app.disable('x-powered-by')
+app.use(express.json({ limit: '1mb' }))
 
 // ✅ SIMPLE + WORKING CORS (PRODUCTION SAFE)
 app.use(

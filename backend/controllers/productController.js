@@ -1,6 +1,14 @@
 import { v2 as cloudinary } from "cloudinary";
 import productModel from "../models/productModel.js";
 
+// Lightweight in-memory cache for product listings (reduces MongoDB load on Render free tier)
+const productCache = new Map();
+const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
+
+const clearProductCache = () => {
+  productCache.clear();
+};
+
 // ADD PRODUCT
 const addProduct = async (req, res) => {
   try {
@@ -86,6 +94,7 @@ const addProduct = async (req, res) => {
 
     const product = new productModel(productData);
     await product.save();
+    clearProductCache();
 
     res.status(201).json({
       success: true,
@@ -180,6 +189,7 @@ const updateProduct = async (req, res) => {
     };
 
     await productModel.findByIdAndUpdate(id, updateData);
+    clearProductCache();
 
     res.json({ success: true, message: "Product Updated Successfully" });
   } catch (error) {
@@ -188,7 +198,7 @@ const updateProduct = async (req, res) => {
   }
 };
 
-// LIST PRODUCTS
+// LIST PRODUCTS (cached + lean for speed & low RAM)
 const listProducts = async (req, res) => {
   try {
     const { category, subCategory } = req.query;
@@ -197,7 +207,19 @@ const listProducts = async (req, res) => {
     if (category) filter.category = category.toLowerCase().trim();
     if (subCategory) filter.subCategory = subCategory;
 
-    const products = await productModel.find(filter).sort({ date: -1 });
+    const cacheKey = JSON.stringify(filter);
+    const cached = productCache.get(cacheKey);
+    const now = Date.now();
+
+    res.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=300");
+
+    if (cached && now - cached.timestamp < CACHE_TTL_MS) {
+      return res.json({ success: true, products: cached.products });
+    }
+
+    const products = await productModel.find(filter).sort({ date: -1 }).lean();
+    productCache.set(cacheKey, { products, timestamp: now });
+
     res.json({ success: true, products });
 
   } catch (error) {
@@ -210,6 +232,7 @@ const listProducts = async (req, res) => {
 const removeProduct = async (req, res) => {
   try {
     await productModel.findByIdAndDelete(req.body.id);
+    clearProductCache();
     res.json({ success: true, message: "Product Removed" });
 
   } catch (error) {
@@ -222,7 +245,7 @@ const removeProduct = async (req, res) => {
 const singleProduct = async (req, res) => {
   try {
     const { productId } = req.body;
-    const product = await productModel.findById(productId);
+    const product = await productModel.findById(productId).lean();
     res.json({ success: true, product });
 
   } catch (error) {

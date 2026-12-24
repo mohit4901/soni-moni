@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import { ShopContext } from '../context/ShopContext'
 import { Link } from 'react-router-dom'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 const getColorHex = (col) => {
   const c = col.toLowerCase()
@@ -29,7 +30,8 @@ const ProductItem = ({ id, image, name, price, colours, colour }) => {
       ? [colour]
       : []
 
-  const imgSrc = Array.isArray(image) ? image[0] : image
+  const rawImg = Array.isArray(image) ? image[0] : image
+  const imgSrc = optimizeCloudinaryUrl(rawImg, 500)
 
   return (
     <Link
@@ -45,6 +47,7 @@ const ProductItem = ({ id, image, name, price, colours, colour }) => {
             src={imgSrc}
             alt={name}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
           />
 

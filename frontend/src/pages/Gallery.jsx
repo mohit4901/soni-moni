@@ -2,6 +2,7 @@ import React, { useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Title from '../components/Title'
 import { ShopContext } from '../context/ShopContext'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 const Gallery = () => {
   const { products = [], loading } = useContext(ShopContext)
@@ -15,6 +16,8 @@ const Gallery = () => {
         name: product.name,
         price: product.price,
         url,
+        thumbUrl: optimizeCloudinaryUrl(url, 500),
+        fullUrl: optimizeCloudinaryUrl(url, 1200),
       }))
     )
   }, [products])
@@ -46,9 +49,10 @@ const Gallery = () => {
               className='group relative aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300'
             >
               <img
-                src={item.url}
+                src={item.thumbUrl}
                 alt={item.name}
                 loading='lazy'
+                decoding='async'
                 className='w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500'
               />
               <div className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
@@ -80,7 +84,7 @@ const Gallery = () => {
               ✕
             </button>
             <img
-              src={selectedImage.url}
+              src={selectedImage.fullUrl || selectedImage.url}
               alt={selectedImage.name}
               className='w-full max-h-[75vh] object-contain bg-black'
             />
