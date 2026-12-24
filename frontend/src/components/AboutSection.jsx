@@ -1,60 +1,73 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { assets } from '../assets/assets'
 import Title from './Title'
 
 const AboutSection = () => {
   return (
-    <div className="w-full py-20 sm:py-24 relative overflow-hidden">
+    <section className="w-full py-14 sm:py-20 bg-[#fdfaf8] border-y border-[#efe0d9]">
+      <div className="max-w-[1250px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
 
-      {/* Decorative Elements — DESKTOP ONLY */}
-      <div className="hidden md:block absolute left-24 top-1/2 w-3 h-3 bg-[#f39ab1] rounded-full"></div>
-      <div className="hidden md:block absolute left-28 top-1/2 w-20 h-[1px] bg-[#f39ab1]"></div>
-
-      <div className="
-        max-w-[1300px] mx-auto
-        flex flex-col-reverse md:flex-row
-        items-center justify-between
-        px-6 sm:px-10
-        gap-14 md:gap-0
-      ">
-
-        {/* LEFT CONTENT */}
-        <div className="w-full md:w-1/2 md:pr-20 text-center md:text-left">
-          <Title text1="ABOUT" text2="US" />
-
-          <p className="mt-6 sm:mt-8 text-sm text-gray-600 leading-7">
-            We celebrate the beauty of Indian ethnic wear with timeless
-            designs, rich fabrics, and handcrafted details. Every outfit
-            is created to make you feel elegant, confident, and rooted
-            in tradition.
-          </p>
-
-          <p className="mt-4 sm:mt-6 text-sm text-gray-600 leading-7">
-            From everyday elegance to festive grandeur, our collections
-            are thoughtfully curated to suit every occasion and every
-            woman.
+        {/* BRAND EMBLEM */}
+        <div className="flex flex-col items-center md:order-2">
+          <div className="w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] rounded-full bg-white p-6 sm:p-8 shadow-lg ring-1 ring-[#6b1025]/15 flex items-center justify-center relative">
+            <div className="absolute inset-2.5 rounded-full border border-dashed border-[#c9a295]" />
+            <img
+              src={assets.logo_nav}
+              alt="Moni Soni Royal Collection"
+              className="w-full h-full object-contain mix-blend-multiply"
+            />
+          </div>
+          <p className="mt-4 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#6b1025]">
+            Est. 2013 • Bawana, Delhi
           </p>
         </div>
 
-        {/* RIGHT IMAGE */}
-        <div className="w-full md:w-1/2 flex justify-center md:justify-end">
-          <div className="
-            w-[260px] h-[260px]
-            sm:w-[320px] sm:h-[320px]
-            md:w-[420px] md:h-[420px]
-            rounded-full overflow-hidden
-            bg-[#f7c6d0]
-          ">
-            <img
-              src={assets.logo}
-              alt=""
-              className="w-full h-full object-cover"
-            />
+        {/* CONTENT */}
+        <div className="text-center md:text-left md:order-1">
+          <div className="mb-3">
+            <Title text1="ABOUT" text2="US" />
+          </div>
+
+          <h2 className="prata-regular text-2xl sm:text-3xl text-gray-900 leading-snug">
+            Timeless Indian Suits, Curated With Trust
+          </h2>
+
+          <p className="mt-4 text-sm sm:text-[15px] text-gray-600 leading-7">
+            We celebrate the beauty of Indian ethnic wear with pure fabrics,
+            fine embroidery, and honest craftsmanship. From everyday mul-mul
+            cotton suits to festive organza and bridal ensembles, every piece
+            is chosen to make you feel graceful and confident.
+          </p>
+
+          <div className="mt-6 pt-5 border-t border-[#e8d5ce] grid grid-cols-3 gap-4 max-w-sm mx-auto md:mx-0">
+            <div>
+              <p className="prata-regular text-xl sm:text-2xl text-[#6b1025]">2013</p>
+              <p className="text-[11px] text-gray-500">Showroom Since</p>
+            </div>
+            <div>
+              <p className="prata-regular text-xl sm:text-2xl text-[#6b1025]">100%</p>
+              <p className="text-[11px] text-gray-500">Original Suits</p>
+            </div>
+            <div>
+              <p className="prata-regular text-xl sm:text-2xl text-[#6b1025]">₹0</p>
+              <p className="text-[11px] text-gray-500">Free Shipping</p>
+            </div>
+          </div>
+
+          <div className="mt-7">
+            <Link
+              to="/about"
+              onClick={() => window.scrollTo(0, 0)}
+              className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full border border-[#6b1025] text-[#6b1025] text-xs font-semibold tracking-wider uppercase hover:bg-[#6b1025] hover:text-white transition"
+            >
+              Read Our Story →
+            </Link>
           </div>
         </div>
 
       </div>
-    </div>
+    </section>
   )
 }
 
