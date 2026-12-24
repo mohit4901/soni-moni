@@ -31,6 +31,10 @@ import hero_offer from './hero_offer.avif'
 import hero_banner_1 from './hero_banner_1.jpg'
 import hero_banner_2 from './hero_banner_2.jpg'
 import hero_banner_3 from './hero_banner_3.jpg'
+import occasion_office from './occasion_office.jpg'
+import occasion_bridal from './occasion_bridal.jpg'
+import occasion_daily from './occasion_daily.jpg'
+import occasion_festive from './occasion_festive.jpg'
 
 import map_placeholder from './map_placeholder.jpg'
 import contact_icon_phone from './contact_icon_phone.png'
@@ -125,6 +129,10 @@ export const assets = {
   hero_banner_1,
   hero_banner_2,
   hero_banner_3,
+  occasion_office,
+  occasion_bridal,
+  occasion_daily,
+  occasion_festive,
   about_img,
   contact_img,
   razorpay_logo,
