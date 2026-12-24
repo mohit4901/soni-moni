@@ -20,7 +20,9 @@ const CartTotal = () => {
             <hr />
             <div className='flex justify-between'>
                 <p>Shipping Fee</p>
-                <p>{currency} {delivery_fee}.00</p>
+                <p className={delivery_fee === 0 ? 'text-green-600 font-medium' : ''}>
+                  {delivery_fee === 0 ? `FREE (${currency} 0.00)` : `${currency} ${delivery_fee}.00`}
+                </p>
             </div>
             <hr />
             <div className='flex justify-between'>

@@ -4,7 +4,7 @@ import razorpay from "razorpay";
 
 // global variables
 const currency = "inr";
-const deliveryCharge = 10;
+const deliveryCharge = 0;
 
 // gateway initialize
 const razorpayInstance = new razorpay({

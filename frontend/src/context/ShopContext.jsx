@@ -12,7 +12,7 @@ const ShopContextProvider = (props) => {
   const currency = "₹";
 
   const SHIPPING_CHARGES = {
-    india: 80
+    india: 0
   };
 
   const [search, setSearch] = useState("");

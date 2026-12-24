@@ -1,49 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-
 const messages = [
+  "FREE SHIPPING ON ALL ORDERS",
   "WE SHIP WORLD WIDE",
-  "WE SHIP WORLD WIDE"
+  "VISIT OUR SHOWROOM IN BAWANA, DELHI",
+  "MONI SONI ROYAL COLLECTION",
 ];
 
 const AnnouncementBar = () => {
-  const [index, setIndex] = useState(0);
-  const intervalRef = useRef(null);
-
-  useEffect(() => {
-    start();
-    return () => stop();
-  }, []);
-
-  const start = () => {
-    intervalRef.current = setInterval(() => {
-      setIndex((prev) => (prev + 1) % messages.length);
-    }, 3000);
-  };
-
-  const stop = () => {
-    clearInterval(intervalRef.current);
-  };
+  const repeated = [...messages, ...messages];
 
   return (
-    <div
-      className="w-full bg-[#fff1f1] h-[26px] overflow-hidden flex items-center"
-      onMouseEnter={stop}
-      onMouseLeave={start}
-    >
-      <div className="w-full overflow-hidden">
-        <div
-          className="flex transition-transform duration-700 ease-in-out"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {messages.map((msg, i) => (
-            <div
-              key={i}
-              className="min-w-full text-center text-[12px] font-medium text-[#883b37]"
-            >
-              {msg}
-            </div>
-          ))}
-        </div>
+    <div className="w-full bg-[#fff1f1] h-[30px] overflow-hidden flex items-center border-b border-[#f7d8d8]">
+      <div className="flex whitespace-nowrap animate-marquee hover:[animation-play-state:paused]">
+        {repeated.map((msg, i) => (
+          <span
+            key={i}
+            className="mx-8 text-[12px] font-semibold tracking-wider text-[#883b37] flex items-center gap-3"
+          >
+            <span className="text-[#b64400]">•</span>
+            {msg}
+          </span>
+        ))}
       </div>
     </div>
   );
