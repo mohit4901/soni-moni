@@ -1,151 +1,147 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { assets } from '../assets/assets'
 import Title from './Title'
+import { WHATSAPP_NUMBER, WhatsAppIcon } from './WhatsAppFloat'
 
 const ContactPreview = () => {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const text = [
+      'Hello Moni Soni Royal Collection! New inquiry from website:',
+      name ? `Name: ${name}` : null,
+      email ? `Email: ${email}` : null,
+      message ? `Message: ${message}` : null,
+    ].filter(Boolean).join('\n')
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
+  }
+
   return (
-    <div className="w-full py-16 sm:py-24">
+    <section className="w-full py-14 sm:py-20 bg-white">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10">
 
-      {/* Section Title */}
-      <div className="text-center mb-12 sm:mb-16">
-        <Title text1="CONTACT" text2="US" />
-      </div>
-
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 md:px-10">
-
-        {/* Top Row: Map + Info */}
-        <div
-          className="
-            grid grid-cols-1
-            md:grid-cols-2
-            gap-10 md:gap-12
-            mb-14 sm:mb-16
-          "
-        >
-
-          {/* Google Map */}
-          <div className="rounded-2xl sm:rounded-[24px] overflow-hidden h-[260px] sm:h-[320px] md:h-[360px]">
-            <iframe
-              title="Moni Soni Royal Collection Location"
-              src="https://www.google.com/maps?q=Moni%20Soni%20Royal%20Collection%20Auchandi%20Road%20Bawana%20Delhi%20110039&output=embed"
-              className="w-full h-full border-0"
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-
-          {/* Contact Info */}
-          <div className="flex flex-col justify-center gap-5 sm:gap-6">
-
-            <div className="flex items-center gap-4">
-              <img
-                src={assets.contact_icon_phone}
-                alt=""
-                className="w-5 sm:w-6"
-              />
-              <p className="text-sm text-gray-700">
-                +91 92898 92828
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <img
-                src={assets.contact_icon_email}
-                alt=""
-                className="w-5 sm:w-6"
-              />
-              <p className="text-sm text-gray-700 break-all">
-                support@sonimonicoll.com
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <img
-                src={assets.contact_icon_location}
-                alt=""
-                className="w-5 sm:w-6"
-              />
-              <p className="text-sm text-gray-700 leading-relaxed">
-                Moni Soni Royal Collection <br />
-                Auchandi Road, Opposite Post Office Wali Gali <br />
-                Bawana, Delhi – 110039
-              </p>
-            </div>
-
-          </div>
+        {/* Section Title */}
+        <div className="text-center mb-10 sm:mb-12">
+          <Title text1="CONTACT" text2="US" />
+          <p className="mt-2 text-xs sm:text-sm text-gray-500">
+            Visit our showroom in Bawana, Delhi or send us a message directly
+          </p>
         </div>
 
-        {/* Contact Form */}
-        <div className="max-w-[700px] mx-auto">
+        {/* 2-Column Layout: Map + Details/Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-6">
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="
-                border border-gray-300
-                rounded-full
-                px-5 sm:px-6
-                py-3
-                text-sm
-                outline-none
-                focus:border-[#b64400]
-              "
-            />
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="
-                border border-gray-300
-                rounded-full
-                px-5 sm:px-6
-                py-3
-                text-sm
-                outline-none
-                focus:border-[#b64400]
-              "
-            />
-          </div>
+          {/* LEFT: Full-width Map */}
+          <div className="flex flex-col gap-3">
+            <div className="w-full h-[260px] sm:h-[320px] lg:h-full lg:min-h-[380px] rounded-2xl overflow-hidden border border-[#efe0d9] shadow-sm bg-gray-100">
+              <iframe
+                title="Moni Soni Royal Collection Location"
+                src="https://www.google.com/maps?q=Moni%20Soni%20Royal%20Collection%20Auchandi%20Road%20Bawana%20Delhi%20110039&output=embed"
+                className="w-full h-full border-0 block"
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
 
-          <textarea
-            placeholder="Your Message"
-            rows="5"
-            className="
-              w-full
-              border border-gray-300
-              rounded-2xl sm:rounded-[24px]
-              px-5 sm:px-6
-              py-4
-              text-sm
-              outline-none
-              mb-6
-              focus:border-[#b64400]
-            "
-          ></textarea>
-
-          <div className="text-center">
-            <button
-              type="button"
-              className="
-                px-8 sm:px-10
-                py-3
-                rounded-full
-                bg-[#b64400]
-                text-white
-                text-sm
-                hover:bg-[#ff975b]
-                transition
-              "
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Moni+Soni+Royal+Collection+Auchandi+Road+Bawana+Delhi+110039"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-[#6b1025] hover:underline self-start"
             >
-              Submit
-            </button>
+              Get Directions on Google Maps →
+            </a>
+          </div>
+
+          {/* RIGHT: Showroom Info + Inquiry Form */}
+          <div className="flex flex-col gap-6 rounded-2xl border border-[#efe0d9] bg-[#fdfaf8] p-5 sm:p-8">
+
+            {/* Contact Info Rows */}
+            <div className="divide-y divide-[#efe0d9] text-sm text-gray-700">
+              <div className="flex items-center gap-3.5 pb-4">
+                <img src={assets.contact_icon_phone} alt="" className="w-5 flex-shrink-0" />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Phone / WhatsApp</p>
+                  <a href="tel:+919540892828" className="font-medium text-gray-900 hover:text-[#6b1025]">
+                    +91 95408 92828
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 py-4">
+                <img src={assets.contact_icon_email} alt="" className="w-5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Email</p>
+                  <a href="mailto:support@sonimonicoll.com" className="font-medium text-gray-900 hover:text-[#6b1025] break-all">
+                    support@sonimonicoll.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 pt-4">
+                <img src={assets.contact_icon_location} alt="" className="w-5 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Showroom</p>
+                  <p className="text-gray-800 leading-6">
+                    Moni Soni Royal Collection, Auchandi Road, Opposite Post Office Wali Gali, Bawana, Delhi – 110039
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Inquiry Form */}
+            <form onSubmit={handleSubmit} className="pt-4 border-t border-[#efe0d9] flex flex-col gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your Name"
+                  required
+                  className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#6b1025] transition"
+                />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your Email"
+                  className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#6b1025] transition"
+                />
+              </div>
+
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Write your query about any suit, size, or order..."
+                rows="3"
+                required
+                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#6b1025] transition resize-none"
+              />
+
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#6b1025] hover:bg-[#4e0b1b] text-white text-sm font-semibold tracking-wide transition shadow-sm"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                Send Message on WhatsApp
+              </button>
+            </form>
+
           </div>
 
         </div>
 
       </div>
-    </div>
+    </section>
   )
 }
 
