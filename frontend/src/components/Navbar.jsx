@@ -34,52 +34,68 @@ const Navbar = () => {
       <AnnouncementBar />
 
       {/* 🔹 TOP INFO BAR (Desktop only) */}
-      <div className="hidden sm:flex justify-between items-center px-6 py-2 text-[15px] border-b">
-        <p>&nbsp; support@sonimonicoll.com</p>
+      <div className="hidden sm:flex justify-between items-center px-6 lg:px-12 py-1.5 text-[13px] text-gray-600 border-b border-gray-100 bg-white">
+        <p className="hover:text-[#b64400] transition">✉ support@sonimonicoll.com</p>
         <div className="flex items-center gap-4">
-          <p>📍Auchandi road, opposite post office wali Gali, bawana, Delhi</p>
+          <p>📍 Auchandi road, opposite post office wali Gali, Bawana, Delhi</p>
         </div>
       </div>
 
       {/* 🔹 MAIN NAVBAR */}
-      <div className="flex bg-[#fdfdfb] items-center justify-between px-4 sm:px-6 py-2 sm:py-4 font-medium">
+      <div className="flex bg-[#fdfdfb] items-center justify-between px-4 sm:px-8 lg:px-12 py-2 sm:py-2.5 font-medium border-b border-gray-100 shadow-sm">
 
         {/* Logo */}
-        <Link to="/">
+        <Link to="/" className="flex-shrink-0">
           <img
-            src={assets.logo}
-            className="w-28 sm:w-40"
-            alt="logo"
+            src={assets.logo_nav}
+            className="h-14 sm:h-[72px] w-auto object-contain mix-blend-multiply"
+            alt="Moni Soni Royal Collection"
           />
         </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden sm:flex gap-8 text-[13px] tracking-wide text-[#b64400]">
-          <NavLink to="/" className="hover:text-black">HOME</NavLink>
-          <NavLink to="/collection" className="hover:text-black">COLLECTIONS</NavLink>
-          <NavLink to="/about" className="hover:text-black">ABOUT US</NavLink>
-          <NavLink to="/gallery" className="hover:text-black">GALLERY</NavLink>
-          <NavLink to="/orders" className="hover:text-black">YOUR ORDERS</NavLink>
+        <ul className="hidden sm:flex items-center gap-6 md:gap-8 lg:gap-11 text-[14px] md:text-[15px] lg:text-[16px] font-semibold tracking-wider text-[#b64400]">
+          {[
+            { to: '/', label: 'HOME' },
+            { to: '/collection', label: 'COLLECTIONS' },
+            { to: '/about', label: 'ABOUT US' },
+            { to: '/gallery', label: 'GALLERY' },
+            { to: '/orders', label: 'YOUR ORDERS' },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `relative py-1 transition-colors duration-200 hover:text-black after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-[#b64400] after:transition-all after:duration-300 ${
+                  isActive
+                    ? 'text-black after:w-full'
+                    : 'text-[#b64400] after:w-0 hover:after:w-full'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </ul>
 
         {/* Right Icons */}
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex items-center gap-5 sm:gap-6">
 
           {/* Search */}
           <img
             onClick={() => { setShowSearch(true); navigate('/collection') }}
             src={assets.search_icon}
-            className="w-4 sm:w-5 cursor-pointer"
-            alt=""
+            className="w-5 sm:w-[22px] cursor-pointer hover:scale-110 transition"
+            alt="Search"
           />
 
           {/* Profile */}
           <div className="group relative z-40">
             <img
               onClick={() => token ? setShowProfileModal(true) : navigate('/login')}
-              className="w-4 sm:w-5 cursor-pointer"
+              className="w-5 sm:w-[22px] cursor-pointer hover:scale-110 transition"
               src={assets.profile_icon}
-              alt=""
+              alt="Profile"
             />
             {token && (
               <div className="hidden group-hover:block absolute right-0 pt-2 w-64 shadow-xl z-50">

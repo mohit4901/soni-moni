@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import Collection from './pages/Collection'
 import About from './pages/About'
+import GalleryPage from './pages/Gallery'
 import Contact from './pages/Contact'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
@@ -30,6 +31,7 @@ const App = () => {
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/collection' element={<PageWrapper><Collection /></PageWrapper>} />
+        <Route path='/gallery' element={<PageWrapper><GalleryPage /></PageWrapper>} />
         <Route path='/about' element={<PageWrapper><About /></PageWrapper>} />
         <Route path='/contact' element={<PageWrapper><Contact /></PageWrapper>} />
         <Route path='/product/:productId' element={<PageWrapper><Product /></PageWrapper>} />
