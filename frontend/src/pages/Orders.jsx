@@ -40,7 +40,7 @@ const Orders = () => {
             })
           })
         })
-        setOrderData(allOrdersItem.reverse())
+        setOrderData(allOrdersItem)
       }
     } catch (error) {
       console.log(error)
@@ -62,6 +62,11 @@ const Orders = () => {
       </div>
 
       <div>
+        {orderData.length === 0 && (
+          <div className='py-14 text-center text-sm text-gray-500 border rounded-2xl bg-[#fdfaf8]'>
+            No confirmed orders yet. Once your Razorpay payment is complete, your orders will appear here.
+          </div>
+        )}
         {orderData.map((item, index) => {
           const currentStep = getStepIndex(item.status)
 
