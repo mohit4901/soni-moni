@@ -67,7 +67,13 @@ const PlaceOrder = () => {
     setFormData((data) => ({ ...data, [name]: value }))
   }
 
-  const initPay = (order) => {
+  const initPay = (order, serverKey) => {
+    const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID || serverKey
+    if (!razorpayKey) {
+      toast.error('Payment key is missing. Please contact support.')
+      setSubmitting(false)
+      return
+    }
     if (!window.Razorpay) {
       toast.error('Payment gateway is still loading. Please try again in a second.')
       setSubmitting(false)
@@ -75,7 +81,7 @@ const PlaceOrder = () => {
     }
 
     const options = {
-      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+      key: razorpayKey,
       amount: order.amount,
       currency: order.currency,
       name: 'Moni Soni Royal Collection',
@@ -157,7 +163,7 @@ const PlaceOrder = () => {
         )
 
         if (responseRazorpay.data.success) {
-          initPay(responseRazorpay.data.order)
+          initPay(responseRazorpay.data.order, responseRazorpay.data.key)
         } else {
           toast.error(responseRazorpay.data.message || 'Could not initiate payment')
           setSubmitting(false)
