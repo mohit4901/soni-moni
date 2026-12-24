@@ -68,29 +68,13 @@ const OccasionCarousel = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
         {/* Heading */}
-        <div className="text-center mb-6 sm:mb-8">
-          <Title text1="SHOP BY" text2="OCCASION" />
-          <p className="mt-2 text-xs sm:text-sm text-gray-600">
+        <div className="text-center mb-7 sm:mb-10">
+          <div className="text-2xl sm:text-3xl md:text-4xl">
+            <Title text1="SHOP BY" text2="OCCASION" />
+          </div>
+          <p className="mt-2.5 text-xs sm:text-sm md:text-base text-gray-600">
             Four timeless styles curated for every moment of your life
           </p>
-        </div>
-
-        {/* Quick Occasion Tabs */}
-        <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-7">
-          {occasions.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setCurrent(idx)}
-              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 ${
-                current === idx
-                  ? 'bg-[#6b1025] text-[#f9c2d1] shadow-md'
-                  : 'bg-white text-gray-700 border border-[#e7cfc8] hover:border-[#6b1025] hover:text-[#6b1025]'
-              }`}
-            >
-              {item.title}
-            </button>
-          ))}
         </div>
 
         {/* ───────── MOBILE / TABLET CAROUSEL ───────── */}
