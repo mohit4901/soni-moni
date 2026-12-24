@@ -4,6 +4,7 @@ import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
 import RelatedProducts from '../components/RelatedProducts';
 import { WHATSAPP_NUMBER, WhatsAppIcon } from '../components/WhatsAppFloat';
+import CartTruckButton from '../components/CartTruckButton';
 import { optimizeCloudinaryUrl } from '../utils/cloudinary';
 import { updatePageSEO } from '../utils/seo';
 
@@ -89,13 +90,14 @@ const Product = () => {
         : []
     : [];
 
-  // ✅ LOGIN CHECK WRAPPER
+  // ✅ LOGIN CHECK WRAPPER (returns false when not logged in so truck animation skips)
   const handleAddToCart = () => {
     if (!token) {
       navigate('/login');
-      return;
+      return false;
     }
     addToCart(productData._id, size, selectedColour);
+    return true;
   };
 
   // ✅ WHATSAPP QUERY HANDLER
@@ -241,21 +243,27 @@ const Product = () => {
             </div>
           )}
 
-          <div className='flex flex-wrap items-center gap-3'>
-            <button
-              onClick={handleAddToCart}
-              className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'
-            >
-              ADD TO CART
-            </button>
+          <div className='flex flex-wrap items-start gap-3 mt-2'>
+            <div className='w-full sm:w-[260px]'>
+              <CartTruckButton
+                label='Add to Cart'
+                price={`${currency}${productData.price}`}
+                doneLabel='Added to Cart'
+                eta='Free Worldwide Shipping'
+                badgeText='Moni Soni'
+                accent='#6b1025'
+                onAdd={handleAddToCart}
+                onViewCart={() => navigate('/cart')}
+              />
+            </div>
 
             <button
               type='button'
               onClick={handleWhatsAppQuery}
-              className='flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 py-3 text-sm font-medium transition shadow-sm'
+              className='h-[52px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 rounded-full text-sm font-semibold transition shadow-sm'
             >
               <WhatsAppIcon className='w-5 h-5' />
-              QUERY ON WHATSAPP
+              Query on WhatsApp
             </button>
           </div>
 
