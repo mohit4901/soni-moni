@@ -8,24 +8,26 @@ const RelatedProducts = ({ category, subCategory, currentProductId }) => {
   const [related, setRelated] = useState([])
 
   useEffect(() => {
-    if (products.length > 0 && category) {
-
+    if (products.length > 0) {
       // 1️⃣ same category + same subCategory (best match)
-      let primaryMatch = products.filter(item =>
+      const primaryMatch = products.filter(item =>
         item._id !== currentProductId &&
-        item.category === category &&
-        subCategory &&
-        item.subCategory === subCategory
+        category && item.category === category &&
+        subCategory && item.subCategory === subCategory
       )
 
       // 2️⃣ same category only (fallback)
-      let secondaryMatch = products.filter(item =>
+      const secondaryMatch = products.filter(item =>
         item._id !== currentProductId &&
-        item.category === category
+        category && item.category === category
       )
 
-      // 3️⃣ merge & remove duplicates
-      let combined = [...primaryMatch, ...secondaryMatch]
+      // 3️⃣ other products fallback so grid is never empty
+      const otherMatch = products.filter(item =>
+        item._id !== currentProductId
+      )
+
+      const combined = [...primaryMatch, ...secondaryMatch, ...otherMatch]
       const uniqueProducts = Array.from(
         new Map(combined.map(item => [item._id, item])).values()
       )
@@ -34,44 +36,32 @@ const RelatedProducts = ({ category, subCategory, currentProductId }) => {
     }
   }, [products, category, subCategory, currentProductId])
 
+  if (related.length === 0) return null
+
   return (
-    <div className="my-20 w-full">
+    <section className="my-16 sm:my-20 w-full">
 
       {/* Title */}
-      <div className="text-center mb-12">
+      <div className="text-center mb-8 sm:mb-12">
         <Title text1="RELATED" text2="PRODUCTS" />
       </div>
 
-      {/* MOBILE: Horizontal Scroll */}
-      <div className="md:hidden w-full overflow-x-auto">
-        <div className="flex gap-4 px-4 min-w-max">
-          {related.map((item, index) => (
-            <div key={index} className="min-w-[220px]">
-              <ProductItem
-                id={item._id}
-                name={item.name}
-                price={item.price}
-                image={item.image}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* DESKTOP: Grid */}
-      <div className="hidden md:grid max-w-[1300px] mx-auto grid-cols-3 lg:grid-cols-5 gap-6 px-6">
+      {/* Responsive Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
         {related.map((item, index) => (
           <ProductItem
-            key={index}
+            key={item._id || index}
             id={item._id}
             name={item.name}
             price={item.price}
             image={item.image}
+            colours={item.colours}
+            colour={item.colour}
           />
         ))}
       </div>
 
-    </div>
+    </section>
   )
 }
 
