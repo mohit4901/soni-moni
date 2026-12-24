@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'How can I ask about a suit’s size, fabric, or colour?',
-    a: 'Every suit page has a "QUERY ON WHATSAPP" button that sends us that exact suit’s title directly. You can also message us anytime on WhatsApp at +91 95408 92828.',
+    a: 'Every suit page has a "QUERY ON WHATSAPP" button that sends us that exact suit’s title directly. You can also message us anytime on WhatsApp at +91 92898 92828.',
   },
   {
     q: 'Do you have an offline showroom I can visit?',
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: 'Do you ship worldwide?',
-    a: 'Yes, we ship worldwide! For international delivery timelines and assistance, simply reach out to us on WhatsApp at +91 95408 92828.',
+    a: 'Yes, we ship worldwide! For international delivery timelines and assistance, simply reach out to us on WhatsApp at +91 92898 92828.',
   },
   {
     q: 'How should I care for embroidered & silk suits?',
@@ -244,7 +244,7 @@ const About = () => {
             Auchandi Road, Opposite Post Office Wali Gali, Bawana, Delhi – 110039
           </p>
           <p className="mt-1 text-sm text-white/90">
-            ✉ support@sonimonicoll.com &nbsp;|&nbsp; 📞 +91 95408 92828
+            ✉ support@sonimonicoll.com &nbsp;|&nbsp; 📞 +91 92898 92828
           </p>
         </div>
 

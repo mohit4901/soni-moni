@@ -124,7 +124,7 @@ const getSecurityQuestion = async (req, res) => {
         if (!user.securityQuestion || !user.securityAnswer) {
             return res.json({
                 success: false,
-                message: "No security question set on this account. Please contact WhatsApp support (+91 95408 92828)."
+                message: "No security question set on this account. Please contact WhatsApp support (+91 92898 92828)."
             });
         }
 

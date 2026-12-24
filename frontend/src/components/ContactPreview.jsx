@@ -74,8 +74,8 @@ const ContactPreview = () => {
                 <img src={assets.contact_icon_phone} alt="" className="w-5 flex-shrink-0" />
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Phone / WhatsApp</p>
-                  <a href="tel:+919540892828" className="font-medium text-gray-900 hover:text-[#6b1025]">
-                    +91 95408 92828
+                  <a href="tel:+919289892828" className="font-medium text-gray-900 hover:text-[#6b1025]">
+                    +91 92898 92828
                   </a>
                 </div>
               </div>

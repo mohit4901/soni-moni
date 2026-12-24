@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const WHATSAPP_NUMBER = '919540892828'
+export const WHATSAPP_NUMBER = '919289892828'
 
 export const WhatsAppIcon = ({ className = 'w-6 h-6' }) => (
   <svg
