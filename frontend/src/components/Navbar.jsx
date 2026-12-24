@@ -165,35 +165,72 @@ const Navbar = () => {
 
       {/* 🔹 MOBILE SIDEBAR */}
       <div
-        className={`absolute top-0 right-0 bottom-0 bg-white overflow-hidden transition-all duration-300 z-50 ${
-          visible ? 'w-full' : 'w-0'
+        className={`fixed inset-0 z-[100] sm:hidden transition-opacity duration-300 ${
+          visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <div className="flex flex-col text-gray-600">
-          <div
-            onClick={() => setVisible(false)}
-            className="flex items-center gap-4 p-4 cursor-pointer"
-          >
+        {/* Backdrop */}
+        <div
+          onClick={() => setVisible(false)}
+          className="absolute inset-0 bg-black/50 backdrop-blur-[1px]"
+        />
+
+        {/* Slide-in Drawer */}
+        <div
+          className={`absolute top-0 right-0 bottom-0 w-[82%] max-w-[320px] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+            visible ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-[#fdfdfb]">
             <img
-              className="h-4 rotate-180"
-              src={assets.dropdown_icon}
-              alt=""
+              src={assets.logo_nav}
+              className="h-12 w-auto object-contain mix-blend-multiply"
+              alt="Moni Soni Royal Collection"
             />
-            <p>Back</p>
+            <button
+              type="button"
+              onClick={() => setVisible(false)}
+              className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center text-lg font-bold transition"
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
           </div>
 
-          <NavLink onClick={() => setVisible(false)} className="py-3 pl-6 border" to="/">
-            HOME
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-3 pl-6 border" to="/collection">
-            CATEGORIES
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-3 pl-6 border" to="/about">
-            ABOUT
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-3 pl-6 border" to="/contact">
-            CONTACT
-          </NavLink>
+          {/* Drawer Links */}
+          <nav className="flex flex-col py-2 flex-1 overflow-y-auto">
+            {[
+              { to: '/', label: 'HOME' },
+              { to: '/collection', label: 'COLLECTIONS' },
+              { to: '/gallery', label: 'GALLERY' },
+              { to: '/about', label: 'ABOUT US' },
+              { to: '/orders', label: 'YOUR ORDERS' },
+              { to: '/contact', label: 'CONTACT' },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                onClick={() => setVisible(false)}
+                to={item.to}
+                className={({ isActive }) =>
+                  `px-6 py-4 text-[15px] font-semibold tracking-wider border-b border-gray-100 transition-colors ${
+                    isActive
+                      ? 'bg-[#fff4ee] text-[#b64400] border-l-4 border-l-[#b64400]'
+                      : 'text-gray-800 hover:bg-gray-50 hover:text-[#b64400]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Drawer Footer */}
+          <div className="p-5 bg-[#fff8f5] border-t border-[#f2d6c9] text-xs text-gray-600 space-y-1.5">
+            <p className="font-semibold text-[#b64400] text-sm">Moni Soni Royal Collection</p>
+            <p>✉ support@sonimonicoll.com</p>
+            <p>📍 Bawana, Delhi (110039)</p>
+          </div>
         </div>
       </div>
 
