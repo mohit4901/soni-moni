@@ -91,23 +91,28 @@ const Product = () => {
 
         {/* -------- Product Info ---------- */}
         <div className='flex-1'>
-          <h1 className='font-medium text-2xl mt-2'>{productData.name}</h1>
+          <h1 className='font-semibold text-2xl sm:text-3xl text-gray-900 mt-2'>
+            {productData.name}
+          </h1>
 
-          <div className='flex items-center gap-1 mt-2'>
-            <img src={assets.star_icon} alt="" className="w-3 5" />
-            <img src={assets.star_icon} alt="" className="w-3 5" />
-            <img src={assets.star_icon} alt="" className="w-3 5" />
-            <img src={assets.star_icon} alt="" className="w-3 5" />
-            <img src={assets.star_dull_icon} alt="" className="w-3 5" />
-            <p className='pl-2'>(122)</p>
+          {productData.subCategory && (
+            <p className='mt-1.5 text-xs font-semibold uppercase tracking-widest text-[#6b1025]'>
+              {productData.subCategory} Collection • Moni Soni Royal Collection
+            </p>
+          )}
+
+          <div className='mt-5 flex items-baseline gap-3'>
+            <p className='text-3xl font-bold text-gray-900'>
+              {currency}{productData.price}
+            </p>
+            <span className='px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200 text-xs font-semibold'>
+              Free Shipping
+            </span>
           </div>
 
-          <p className='mt-5 text-3xl font-medium'>
-            {currency}{productData.price}
-          </p>
-
-          <p className='mt-5 text-gray-500 md:w-4/5'>
-            {productData.description}
+          <p className='mt-5 text-gray-600 leading-relaxed md:w-4/5'>
+            {productData.description ||
+              `Experience timeless elegance with ${productData.name} from Moni Soni Royal Collection. Crafted with rich fabric and fine detailing, ideal for festive celebrations, family gatherings, and graceful everyday wear.`}
           </p>
 
           {/* -------- Sizes (only if available) ---------- */}
@@ -209,19 +214,86 @@ const Product = () => {
         </div>
       </div>
 
-      {/* ---------- Description & Review Section ------------- */}
-      <div className='mt-20'>
-        <div className='flex'>
-          <b className='border px-5 py-3 text-sm'>Description</b>
-          <p className='border px-5 py-3 text-sm'>Reviews (122)</p>
+      {/* ---------- Product Description Section ------------- */}
+      <div className='mt-16 sm:mt-20'>
+        <div className='inline-flex items-center border-b-2 border-[#6b1025] px-1 pb-2.5 mb-5'>
+          <h2 className='text-sm sm:text-base font-semibold tracking-wider uppercase text-[#6b1025]'>
+            Product Description & Details
+          </h2>
         </div>
-        <div className='flex flex-col gap-4 border px-6 py-6 text-sm text-gray-500'>
-          <p>
-            An e-commerce website is an online platform that facilitates the buying and selling of products or services over the internet.
-          </p>
-          <p>
-            E-commerce websites typically display products or services along with detailed descriptions, images, prices, and variations.
-          </p>
+
+        <div className='rounded-2xl border border-[#f2d6c9] bg-[#fdfaf8] p-5 sm:p-8 shadow-sm'>
+          {/* Main Narrative */}
+          <div className='space-y-3 text-sm sm:text-[15px] text-gray-700 leading-7'>
+            <p>
+              Elevate your ethnic wardrobe with <span className='font-semibold text-gray-900'>{productData.name}</span>,
+              thoughtfully curated by <span className='font-semibold text-[#6b1025]'>Moni Soni Royal Collection</span>.
+              {productData.description ? ` ${productData.description}` : ''}
+            </p>
+            <p>
+              Designed for effortless grace and all-day comfort, this piece pairs traditional craftsmanship
+              with a refined silhouette — perfect for weddings, festive occasions, family celebrations, or
+              elevated everyday styling.
+            </p>
+          </div>
+
+          {/* Highlights Grid */}
+          <div className='mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+            <div className='bg-white rounded-xl border border-gray-100 p-4'>
+              <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Fabric</p>
+              <p className='mt-1 text-sm font-semibold text-gray-900'>
+                {productData.subCategory || 'Premium Ethnic Fabric'}
+              </p>
+            </div>
+            <div className='bg-white rounded-xl border border-gray-100 p-4'>
+              <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Category</p>
+              <p className='mt-1 text-sm font-semibold text-gray-900'>
+                {productData.category || 'Women Ethnic Wear'}
+              </p>
+            </div>
+            {availableColours.length > 0 && (
+              <div className='bg-white rounded-xl border border-gray-100 p-4'>
+                <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Available Colours</p>
+                <p className='mt-1 text-sm font-semibold text-gray-900 capitalize'>
+                  {availableColours.join(', ')}
+                </p>
+              </div>
+            )}
+            <div className='bg-white rounded-xl border border-gray-100 p-4'>
+              <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Occasion</p>
+              <p className='mt-1 text-sm font-semibold text-gray-900'>
+                Festive, Party & Family Wear
+              </p>
+            </div>
+            <div className='bg-white rounded-xl border border-gray-100 p-4'>
+              <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Shipping</p>
+              <p className='mt-1 text-sm font-semibold text-green-700'>
+                Free Worldwide Delivery (₹0)
+              </p>
+            </div>
+            <div className='bg-white rounded-xl border border-gray-100 p-4'>
+              <p className='text-[11px] font-semibold uppercase tracking-wider text-gray-400'>Showroom</p>
+              <p className='mt-1 text-sm font-semibold text-gray-900'>
+                Bawana, Delhi (Since 2013)
+              </p>
+            </div>
+          </div>
+
+          {/* Care & Support */}
+          <div className='mt-6 pt-5 border-t border-[#f2d6c9] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm text-gray-600'>
+            <p>
+              <span className='font-semibold text-gray-900'>Care Instructions:</span>{' '}
+              Dry clean recommended to preserve embroidery and fabric sheen. Iron gently on reverse side.
+            </p>
+            <button
+              type='button'
+              onClick={handleWhatsAppQuery}
+              className='flex-shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold transition'
+            >
+              <WhatsAppIcon className='w-4 h-4' />
+              Ask About This Suit
+            </button>
+          </div>
         </div>
       </div>
 
