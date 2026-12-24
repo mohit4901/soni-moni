@@ -41,11 +41,14 @@ const ContactPreview = () => {
 
           {/* LEFT: Full-width Map */}
           <div className="flex flex-col gap-3">
-            <div className="w-full h-[260px] sm:h-[320px] lg:h-full lg:min-h-[380px] rounded-2xl overflow-hidden border border-[#efe0d9] shadow-sm bg-gray-100">
+            <div className="relative w-full h-[340px] sm:h-[400px] lg:h-full lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#efe0d9] shadow-sm bg-gray-100">
               <iframe
                 title="Moni Soni Royal Collection Location"
-                src="https://www.google.com/maps?q=Moni%20Soni%20Royal%20Collection%20Auchandi%20Road%20Bawana%20Delhi%20110039&output=embed"
-                className="w-full h-full border-0 block"
+                src="https://www.google.com/maps?q=Moni%20Soni%20Royal%20Collection%20Auchandi%20Road%20Bawana%20Delhi%20110039&z=15&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, width: '100%', height: '100%' }}
+                className="absolute inset-0 w-full h-full"
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
