@@ -43,25 +43,25 @@ const T = {
 }
 
 /* ---- geometry (px) ----------------------------------------------------- */
-const H = 52
-const CAB_W = 60
-const CAB_H = 45
-const CAB_TUCK = 16
-const WHEEL_R = 10
-const LIFT = 6
-const WHEEL_HIDDEN = -15
+const H = 44
+const CAB_W = 50
+const CAB_H = 38
+const CAB_TUCK = 14
+const WHEEL_R = 8.5
+const LIFT = 5
+const WHEEL_HIDDEN = -13
 
 const CSS = `
 .ck-root{
-  --ck-lit:color-mix(in srgb, var(--ck-livery), #fff 16%);
-  --ck-deep:color-mix(in srgb, var(--ck-livery), #000 30%);
-  --ck-cream:#f3ead6; --ck-cream-lo:#d9ccb0; --ck-brass:#c9a35c; --ck-brass-lo:#8f6f35;
-  --ck-tyre:#1c1e1f; --ck-tyre-edge:rgb(255 255 255 / .06); --ck-glass:#1f2d2c;
+  --ck-lit:color-mix(in srgb, var(--ck-livery), #fff 12%);
+  --ck-deep:color-mix(in srgb, var(--ck-livery), #000 45%);
+  --ck-cream:#e8c77b; --ck-cream-lo:#d9ccb0; --ck-brass:#d4af37; --ck-brass-lo:#997622;
+  --ck-tyre:#181818; --ck-tyre-edge:rgb(232 199 123 / .22); --ck-glass:#1f2424;
   --ck-ease:cubic-bezier(.22,1,.36,1);
   display:flex; flex-direction:column; align-items:flex-start; gap:8px;
   -webkit-font-smoothing:antialiased;
 }
-.ck-slot{ position:relative; width:min(100%, 260px); height:${H}px; }
+.ck-slot{ position:relative; width:min(100%, 212px); height:${H}px; }
 
 .ck-rig{ position:absolute; inset:0; z-index:2; will-change:transform; }
 .ck-shadow{
@@ -106,27 +106,27 @@ const CSS = `
 .ck-box[aria-disabled="true"]{ cursor:default; }
 
 .ck-label{
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px;
-  font-size:14px; font-weight:600; letter-spacing:0.01em; white-space:nowrap;
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:13px; font-weight:600; letter-spacing:0.015em; white-space:nowrap;
 }
-.ck-label-main{ display:inline-flex; align-items:center; gap:8px; }
-.ck-rule{ width:1px; height:16px; background:rgb(243 234 214 / .35); }
-.ck-price{ font-weight:500; font-variant-numeric:tabular-nums; color:rgb(243 234 214 / .88); }
-.ck-glyph{ width:17px; height:17px; overflow:visible; }
+.ck-label-main{ display:inline-flex; align-items:center; gap:7px; }
+.ck-rule{ width:1px; height:14px; background:rgb(232 199 123 / .4); }
+.ck-price{ font-weight:500; font-variant-numeric:tabular-nums; color:rgb(232 199 123 / .92); }
+.ck-glyph{ width:15px; height:15px; overflow:visible; }
 .ck-glyph-lid{ transition:transform .35s var(--ck-ease); }
 
 .ck-livery{ position:absolute; inset:0; opacity:0; pointer-events:none; }
-.ck-door{ position:absolute; top:6px; bottom:8px; width:1px; background:rgb(0 0 0 / .22); box-shadow:1px 0 0 rgb(255 255 255 / .1); }
-.ck-stripe{ position:absolute; left:22px; right:22px; bottom:13px; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--ck-brass-lo), var(--ck-brass) 30%, var(--ck-brass)); }
-.ck-stripe::after{ content:""; position:absolute; left:0; right:0; top:4px; height:1px; background:color-mix(in srgb, var(--ck-brass), transparent 55%); }
+.ck-door{ position:absolute; top:5px; bottom:7px; width:1px; background:rgb(232 199 123 / .25); box-shadow:1px 0 0 rgb(255 255 255 / .06); }
+.ck-stripe{ position:absolute; left:20px; right:20px; bottom:10px; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--ck-brass-lo), var(--ck-brass) 30%, var(--ck-cream)); }
+.ck-stripe::after{ content:""; position:absolute; left:0; right:0; top:3.5px; height:1px; background:color-mix(in srgb, var(--ck-brass), transparent 55%); }
 .ck-plate{
-  position:absolute; left:24px; top:10px; display:flex; align-items:baseline; gap:6px;
-  font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ck-cream);
+  position:absolute; left:22px; top:8px; display:flex; align-items:baseline; gap:6px;
+  font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ck-cream);
 }
 
 .ck-kerb{
-  position:absolute; z-index:1; left:-20%; right:-20%; top:calc(100% + ${LIFT + 7}px); height:1px; opacity:0;
-  background:linear-gradient(90deg, transparent, #6b1025 22%, #6b1025 78%, transparent);
+  position:absolute; z-index:1; left:-20%; right:-20%; top:calc(100% + ${LIFT + 6}px); height:1px; opacity:0;
+  background:linear-gradient(90deg, transparent, #141414 22%, #d4af37 50%, #141414 78%, transparent);
 }
 .ck-lines{ position:absolute; z-index:0; right:calc(100% + 8px); top:10px; width:48px; height:32px; opacity:0; color:#8b5e67; }
 .ck-lines i{ position:absolute; right:0; height:1.5px; border-radius:2px; background:linear-gradient(90deg, transparent, currentColor); }
@@ -238,9 +238,9 @@ function Cab({ uid }) {
     <svg viewBox="0 0 66 50" width={CAB_W} height={CAB_H} aria-hidden="true" focusable="false" style={{ display: "block", overflow: "visible" }}>
       <defs>
         <linearGradient id={`${uid}cab`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fbf5e8" />
-          <stop offset=".6" stopColor="var(--ck-cream)" />
-          <stop offset="1" stopColor="var(--ck-cream-lo)" />
+          <stop offset="0" stopColor="#262626" />
+          <stop offset=".6" stopColor="#171717" />
+          <stop offset="1" stopColor="#0d0d0d" />
         </linearGradient>
         <linearGradient id={`${uid}glass`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#3b5350" />
@@ -316,7 +316,7 @@ export default function CartTruckButton({
   doneLabel = "Added to Cart",
   eta = "Free Worldwide Shipping",
   badgeText = "MS Royal",
-  accent = "#6b1025",
+  accent = "#141414",
   success = "#16a34a",
   sound = true,
   resetLabel = "Add again",
@@ -509,13 +509,13 @@ export default function CartTruckButton({
           <span className="ck-cab" aria-hidden="true">
             <Cab uid={uid} />
           </span>
-          <span className="ck-wheel" style={{ left: 36 - WHEEL_R }} aria-hidden="true">
+          <span className="ck-wheel" style={{ left: 32 - WHEEL_R }} aria-hidden="true">
             <Wheel uid={`${uid}a`} />
           </span>
-          <span className="ck-wheel" style={{ left: 60 - WHEEL_R }} aria-hidden="true">
+          <span className="ck-wheel" style={{ left: 53 - WHEEL_R }} aria-hidden="true">
             <Wheel uid={`${uid}b`} />
           </span>
-          <span className="ck-wheel" data-front="1" style={{ left: `calc(100% - ${CAB_TUCK}px + ${40 - WHEEL_R}px)` }} aria-hidden="true">
+          <span className="ck-wheel" data-front="1" style={{ left: `calc(100% - ${CAB_TUCK}px + ${34 - WHEEL_R}px)` }} aria-hidden="true">
             <Wheel uid={`${uid}c`} />
           </span>
 

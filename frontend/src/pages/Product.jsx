@@ -244,14 +244,14 @@ const Product = () => {
           )}
 
           <div className='flex flex-wrap items-start gap-3 mt-2'>
-            <div className='w-full sm:w-[260px]'>
+            <div className='w-[212px]'>
               <CartTruckButton
                 label='Add to Cart'
                 price={`${currency}${productData.price}`}
                 doneLabel='Added to Cart'
                 eta='Free Worldwide Shipping'
                 badgeText='Moni Soni'
-                accent='#6b1025'
+                accent='#141414'
                 onAdd={handleAddToCart}
                 onViewCart={() => navigate('/cart')}
               />
@@ -260,9 +260,9 @@ const Product = () => {
             <button
               type='button'
               onClick={handleWhatsAppQuery}
-              className='h-[52px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-6 rounded-full text-sm font-semibold transition shadow-sm'
+              className='h-[44px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 rounded-full text-[13px] font-semibold transition shadow-sm'
             >
-              <WhatsAppIcon className='w-5 h-5' />
+              <WhatsAppIcon className='w-4 h-4' />
               Query on WhatsApp
             </button>
           </div>
